@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>循觅 AI 二手市集</title>
+    <meta name="description" content="基于闲鱼痛点重新设计的 AI 二手市场原型，覆盖智能估价、真伪识别和精准匹配。">
+    <meta property="og:title" content="循觅 AI 二手市集">
+    <meta property="og:description" content="AI 帮你估价、验真、找到对的人。">
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%2316a34a"/><text x="32" y="42" text-anchor="middle" font-size="34" fill="white" font-family="Arial">循</text></svg>'>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#market" aria-label="循觅首页">
+        <span class="brand-mark">循</span>
+        <span>循觅 AI 市集</span>
+      </a>
+      <button class="category-button" type="button">全部分类</button>
+      <form class="top-search" id="top-search">
+        <input name="query" type="search" placeholder="试试：3000 元以内，新手拍 vlog 的轻便相机" aria-label="搜索二手商品">
+        <button type="submit">AI 搜索</button>
+      </form>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#feed">逛市集</a>
+        <a href="#sell">AI 发布</a>
+        <a href="#trust">验真保障</a>
+      </nav>
+      <div class="header-actions" aria-label="用户入口">
+        <button type="button" aria-label="消息">消息<span class="notice-dot"></span></button>
+        <button type="button" aria-label="聊天">聊天</button>
+        <button type="button" aria-label="我的">我的</button>
+      </div>
+    </header>
+
+    <div class="trust-ribbon" aria-label="交易保障">
+      <span>平台担保交易</span>
+      <span>AI 验真初筛</span>
+      <span>验货后放款</span>
+      <span>高风险专家复核</span>
+    </div>
+
+    <main>
+      <section class="hero-market" id="market" aria-labelledby="hero-title">
+        <img class="hero-bg" src="assets/ai-secondhand-hero.png" alt="AI 二手市场场景">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="hero-chips" aria-label="平台能力">
+            <span>AI 智能交易</span>
+            <span>估价</span>
+            <span>验真</span>
+            <span>匹配</span>
+          </div>
+          <h1 id="hero-title">每一件二手，都值得被认真对待</h1>
+          <p>AI 帮你估价、验真、找到对的人。让个人卖家像专业商家一样发布，让买家更放心地找到真正合适的二手好物。</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#sell">发布一件二手商品</a>
+            <a class="secondary-action" href="#feed">查看推荐商品</a>
+            <a class="text-action" href="#feed">先看看大家都在卖什么</a>
+          </div>
+        </div>
+        <aside class="ai-brief" aria-label="AI 交易助手摘要">
+          <span>AI 今日处理</span>
+          <strong>12,846</strong>
+          <p>商品识别、估价、验真初筛与需求匹配同步完成。</p>
+          <div class="brief-grid">
+            <b>估价偏差</b><span>8.6%</span>
+            <b>高危拦截</b><span>91%</span>
+            <b>匹配响应</b><span>1.2s</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="pain-strip" aria-label="平台解决的痛点">
+        <article>
+          <div class="pain-icon">估</div>
+          <span>卖家发布前</span>
+          <strong>“这东西到底该卖多少钱？”</strong>
+          <p>AI 对比同款成交、成色、配件和热度，给出快出/均衡/保守三档价格。</p>
+        </article>
+        <article>
+          <div class="pain-icon">真</div>
+          <span>买家下单前</span>
+          <strong>“图片看着不错，但我敢买吗？”</strong>
+          <p>AI 先做验真初筛，高风险商品进入补材料、专家复核和平台托管。</p>
+        </article>
+        <article>
+          <div class="pain-icon">配</div>
+          <span>买家搜索时</span>
+          <strong>“明明有合适的，为什么我找不到？”</strong>
+          <p>AI 理解图片和描述里的每一个细节，把对的商品推给对的人。</p>
+        </article>
+      </section>
+
+      <section class="market-layout" id="feed" aria-labelledby="feed-title">
+        <div class="section-heading market-heading">
+          <div>
+            <p class="eyebrow">为你推荐</p>
+            <h2 id="feed-title">为你匹配的二手好物</h2>
+          </div>
+          <button class="ghost-button" id="refresh-feed" type="button">重新匹配</button>
+        </div>
+        <div class="market-content">
+          <aside class="filter-panel">
+            <p class="eyebrow">智能意图</p>
+            <h2>智能商品流</h2>
+            <p>输入自然语言需求后，系统同时理解预算、场景、成色偏好和信任要求。</p>
+            <label>
+              预算
+              <select id="budget-filter">
+                <option value="all">不限</option>
+                <option value="low">1000 元以内</option>
+                <option value="mid" selected>1000-3000 元</option>
+                <option value="high">3000 元以上</option>
+              </select>
+            </label>
+            <label>
+              优先级
+              <select id="intent-filter">
+                <option value="match" selected>匹配度优先</option>
+                <option value="trust">可信度优先</option>
+                <option value="deal">快速成交优先</option>
+              </select>
+            </label>
+            <output class="intent-card" id="intent-card">
+              <b>AI 理解</b>
+              <span>需求 = vlog 入门 + 轻便 + 带镜头 + 预算 3000</span>
+            </output>
+          </aside>
+
+          <div class="product-area">
+          <div class="product-grid" id="product-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sell-studio" id="sell" aria-labelledby="sell-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AI 卖家工作台</p>
+            <h2 id="sell-title">拍一下，AI 帮你上架</h2>
+          </div>
+          <p>不用懂行、不用会写、不用反复聊天。拍几张图，剩下的交给 AI。</p>
+        </div>
+        <div class="studio-grid">
+          <form class="listing-form" id="listing-form">
+            <div class="steps" aria-label="发布步骤">
+              <span>上传图片</span>
+              <span>填写信息</span>
+              <span>AI 生成</span>
+            </div>
+            <div class="upload-zone">
+              <input class="upload-input" id="upload-input" type="file" accept="image/*" multiple>
+              <label class="upload-main" for="upload-input" id="upload-main">
+                <span>拍照</span>
+                <b>拖拽或点击上传商品图片</b>
+                <p>最多 9 张，首张作为封面。AI 会识别品类、成色和关键细节。</p>
+              </label>
+              <div class="upload-previews" id="upload-previews">
+                <img src="assets/products/camera.jpg" alt="上传预览 1">
+                <img src="assets/products/phone.jpg" alt="上传预览 2">
+                <label for="upload-input">+</label>
+              </div>
+            </div>
+            <label>
+              商品品类
+              <select name="category">
+                <option value="camera">相机 / 摄影</option>
+                <option value="phone">手机 / 数码</option>
+                <option value="luxury">包袋 / 奢侈品</option>
+                <option value="sneaker">潮鞋 / 潮玩</option>
+              </select>
+            </label>
+            <label>
+              商品描述
+              <textarea name="desc" rows="5">索尼 ZV-1，买来拍旅行 vlog，用得不多，带原电池和收纳包，屏幕有轻微划痕。</textarea>
+            </label>
+            <div class="two-cols">
+              <label>
+                成色
+                <input name="condition" type="range" min="60" max="99" value="90">
+                <span id="condition-label">90 新</span>
+              </label>
+              <label>
+                配件
+                <select name="accessory">
+                  <option value="1.08">票据/原盒/配件齐全</option>
+                  <option value="1" selected>主要配件齐全</option>
+                  <option value="0.92">缺少部分配件</option>
+                  <option value="0.82">单件出售</option>
+                </select>
+              </label>
+            </div>
+            <div class="condition-marks" aria-hidden="true">
+              <span>60 成色一般</span>
+              <span>75 轻微使用</span>
+              <span>90 几乎全新</span>
+              <span>99 全新未拆</span>
+            </div>
+            <div class="check-stack">
+              <label><input type="checkbox" name="proof" checked> 有购买凭证或序列号</label>
+              <label><input type="checkbox" name="detail" checked> 已上传关键细节图</label>
+              <label><input type="checkbox" name="urgent"> 希望 3 天内卖出</label>
+            </div>
+          </form>
+          <div class="ai-output" id="ai-output"></div>
+        </div>
+      </section>
+
+      <section class="trust-section" id="trust" aria-labelledby="trust-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">验真保障</p>
+            <h2 id="trust-title">高风险商品，不直接放行</h2>
+          </div>
+          <p>进入 AI 初筛、材料补充、专家复核和平台托管，让效率和信任同时成立。</p>
+        </div>
+        <div class="trust-flow">
+          <article>
+            <span>1</span>
+            <h3>AI 初筛</h3>
+            <p>识别图片、序列号、价格异常、私聊导流和卖家历史。</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>补充材料</h3>
+            <p>要求关键细节图、发票、维修记录或使用状态视频。</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>专家复核</h3>
+            <p>高客单价或低置信度商品转人工鉴定，降低误判风险。</p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>平台托管</h3>
+            <p>支持验货后放款、先行赔付和验真报告留档。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" id="case" aria-labelledby="case-title">
+        <div>
+          <p class="eyebrow">课程与案例</p>
+          <h2 id="case-title">这个平台是怎么设计的</h2>
+          <p>以闲鱼为案例样本，围绕三个核心矛盾重新搭建：非标品如何定价、买家如何信任、长尾商品如何被发现。AI 从理解每一件商品开始，贯穿估价、验真和撮合。</p>
+          <div class="business-goals" aria-label="平台商业目标">
+            <article><b>降门槛</b><span>降低卖家发布难度</span></article>
+            <article><b>建信任</b><span>付款前增强买家信心</span></article>
+            <article><b>提发现</b><span>提高长尾商品发现质量</span></article>
+            <article><b>降成本</b><span>复杂问题再交给人工</span></article>
+          </div>
+        </div>
+        <div class="case-grid" aria-label="AI 交易闭环">
+          <article>
+            <span class="case-step">01</span>
+            <div>
+              <b>智能估价</b>
+              <p>先解释价格从哪里来，再给卖家快出、均衡、保守三档建议。</p>
+              <small>历史成交 · 成色扣减 · 配件加成 · 热度修正</small>
+            </div>
+          </article>
+          <article>
+            <span class="case-step">02</span>
+            <div>
+              <b>真伪识别</b>
+              <p>普通商品快速放行，高价值或低置信度商品进入专家复核。</p>
+              <small>AI 初筛 · 材料补充 · 专家复核 · 托管保障</small>
+            </div>
+          </article>
+          <article>
+            <span class="case-step">03</span>
+            <div>
+              <b>精准匹配</b>
+              <p>把模糊描述转成可计算的商品语义，让长尾商品找到对的人。</p>
+              <small>商品语义 ID · 用户画像 · 意图理解 · 个性推荐</small>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <b>循觅 AI 市集</b>
+        <a href="#case">关于循觅</a>
+        <a href="#case">平台规则</a>
+        <a href="case_analysis.md">研究分析初稿</a>
+      </div>
+      <div>
+        <b>买家服务</b>
+        <a href="#trust">验真保障</a>
+        <a href="#trust">交易纠纷</a>
+        <a href="#trust">先行赔付</a>
+      </div>
+      <div>
+        <b>卖家服务</b>
+        <a href="#sell">AI 发布</a>
+        <a href="#sell">估价工具</a>
+        <a href="#feed">成交数据</a>
+      </div>
+    </footer>
+
+    <nav class="mobile-tab-bar" aria-label="移动端导航">
+      <a href="#market" class="active" data-target="market"><span class="tab-icon">市</span><span>市集</span></a>
+      <a href="#sell" data-target="sell"><span class="tab-icon">发</span><span>发布</span></a>
+      <a href="#trust" data-target="trust"><span class="tab-icon">盾</span><span>保障</span></a>
+      <a href="#feed" data-target="feed"><span class="tab-icon">聊</span><span>消息</span><b>3</b></a>
+      <a href="#case" data-target="case"><span class="tab-icon">我</span><span>我的</span></a>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>

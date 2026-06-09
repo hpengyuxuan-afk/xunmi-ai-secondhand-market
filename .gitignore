@@ -1,0 +1,13 @@
+# Local server/runtime files
+.local_server.pid
+.local_server.log
+local-server*.log
+
+# Course source materials should not be published with the portfolio site
+lecture*.pptx
+course_extract/
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.vscode/
